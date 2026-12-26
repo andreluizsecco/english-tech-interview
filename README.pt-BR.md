@@ -1,4 +1,4 @@
-# <img src="docs/logo.svg" alt="" width="36" height="36" align="center"> English Tech Interview
+# <img src="docs/logo.svg" alt="" width="36" height="43" align="absmiddle"> English Tech Interview
 
 [English](README.md) | **Português (Brasil)**
 
