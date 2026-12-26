@@ -7,9 +7,41 @@
 Uma skill para agentes de código com IA: uma simulação de entrevista de emprego falada, em inglês, sobre os assuntos técnicos que você escolher.
 No final, você recebe um relatório em inglês ou português com o nível CEFR estimado, seus erros com as correções, uma nota técnica e, se quiser, a clareza da sua fala.
 
-| Painel | Relatório | Imagem para compartilhar |
+| Dashboard | Relatório de cada entrevista | Compartilhe seu progresso |
 |---|---|---|
-| ![Painel](docs/dashboard.png) | ![Relatório](docs/report.png) | ![Imagem para compartilhar](docs/share.png) |
+| ![Dashboard](docs/dashboard.png) | ![Relatório de cada entrevista](docs/report.png) | ![Compartilhe seu progresso](docs/share.png) |
+
+### Por dentro do relatório
+
+Cada entrevista gera o próprio relatório. Estas são as seções dele, com dados de exemplo de uma pessoa fictícia. A página também pode ser vista em português.
+
+**O que foi bem**: os pontos fortes do seu inglês e das suas respostas técnicas.
+
+![O que foi bem](docs/report-good.png)
+
+**Correções**: o que você disse, com o erro riscado, ao lado da forma correta e do motivo.
+
+![Correções](docs/report-corrections.png)
+
+**Pronúncia**: a clareza da sua fala e as palavras que foram mal entendidas, com a forma de dizer cada uma.
+
+![Pronúncia](docs/report-pronunciation.png)
+
+**Prática**: os próximos exercícios e as palavras para acrescentar ao seu vocabulário.
+
+![Prática](docs/report-practice.png)
+
+**Técnico**: sua nota por habilidade e o que estudar.
+
+![Técnico](docs/report-technical.png)
+
+**Perguntas**: a nota de cada resposta, o que foi bom ou faltou e uma resposta mais forte para treinar em voz alta.
+
+![Perguntas](docs/report-questions.png)
+
+**Conversa**: a transcrição, com cada erro ligado à sua correção.
+
+![Conversa](docs/report-conversation.png)
 
 ## Do que você precisa
 

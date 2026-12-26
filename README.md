@@ -7,9 +7,41 @@
 A skill for AI coding agents: a spoken mock job interview in English about the tech subjects you choose.
 At the end you get a report in English or Portuguese with your estimated CEFR level, your mistakes with corrections, a technical score and, if you want, how clear your speech was.
 
-| Dashboard | Report | Share image |
+| Dashboard | Report for each interview | Share your progress |
 |---|---|---|
-| ![Dashboard](docs/dashboard.png) | ![Report](docs/report.png) | ![Share image](docs/share.png) |
+| ![Dashboard](docs/dashboard.png) | ![Report for each interview](docs/report.png) | ![Share your progress](docs/share.png) |
+
+### Inside the report
+
+Each interview gets its own report. These are its sections, with sample data from an invented person.
+
+**What went well**: the strong points of your English and of your technical answers.
+
+![What went well](docs/report-good.png)
+
+**Corrections**: what you said, with the mistake crossed out, next to the correct version and the reason.
+
+![Corrections](docs/report-corrections.png)
+
+**Pronunciation**: how clear your speech was, and the words that were misheard, with how to say them.
+
+![Pronunciation](docs/report-pronunciation.png)
+
+**Practice**: the exercises to do next and the words to add to your vocabulary.
+
+![Practice](docs/report-practice.png)
+
+**Technical**: your score by skill and what to study.
+
+![Technical](docs/report-technical.png)
+
+**Questions**: the score of each answer, what was good or missing, and a stronger answer to practise out loud.
+
+![Questions](docs/report-questions.png)
+
+**Conversation**: the transcript, with each mistake linked to its correction.
+
+![Conversation](docs/report-conversation.png)
 
 ## What you need
 
