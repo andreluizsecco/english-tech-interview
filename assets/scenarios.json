@@ -1,0 +1,1971 @@
+{
+ "areas": [
+  {
+   "name": "System design",
+   "pt": "Design de sistemas",
+   "group": "Architecture",
+   "about": {
+    "en": "Design a whole system out loud, from requirements to failures.",
+    "pt": "Desenhe um sistema inteiro em voz alta, dos requisitos às falhas."
+   }
+  },
+  {
+   "name": "Software architecture",
+   "pt": "Arquitetura de software",
+   "group": "Architecture",
+   "about": {
+    "en": "Boundaries, patterns, technical debt and decisions.",
+    "pt": "Limites, padrões, dívida técnica e decisões."
+   }
+  },
+  {
+   "name": "Solutions architecture",
+   "pt": "Arquitetura de soluções",
+   "group": "Architecture",
+   "about": {
+    "en": "Integrations, clients, constraints and trade-offs.",
+    "pt": "Integrações, clientes, restrições e trade-offs."
+   }
+  },
+  {
+   "name": "Scalability and performance",
+   "pt": "Escalabilidade e performance",
+   "group": "Architecture",
+   "about": {
+    "en": "Bottlenecks, caching, load and growth.",
+    "pt": "Gargalos, cache, carga e crescimento."
+   }
+  },
+  {
+   "name": "Backend development",
+   "pt": "Desenvolvimento backend",
+   "group": "Development",
+   "about": {
+    "en": "APIs, services, concurrency and legacy code.",
+    "pt": "APIs, serviços, concorrência e código legado."
+   }
+  },
+  {
+   "name": "Frontend development",
+   "pt": "Desenvolvimento frontend",
+   "group": "Development",
+   "about": {
+    "en": "Web performance, state, components and accessibility.",
+    "pt": "Performance web, estado, componentes e acessibilidade."
+   }
+  },
+  {
+   "name": "Mobile development",
+   "pt": "Desenvolvimento mobile",
+   "group": "Development",
+   "about": {
+    "en": "Offline use, releases, battery and devices.",
+    "pt": "Uso offline, releases, bateria e dispositivos."
+   }
+  },
+  {
+   "name": "Programming fundamentals",
+   "pt": "Fundamentos de programação",
+   "group": "Development",
+   "about": {
+    "en": "Data structures, complexity and concurrency.",
+    "pt": "Estruturas de dados, complexidade e concorrência."
+   }
+  },
+  {
+   "name": "Cloud computing",
+   "pt": "Computação em nuvem",
+   "group": "Cloud and operations",
+   "about": {
+    "en": "Migration, cost, resilience and cloud services.",
+    "pt": "Migração, custo, resiliência e serviços de nuvem."
+   }
+  },
+  {
+   "name": "DevOps and reliability",
+   "pt": "DevOps e confiabilidade",
+   "group": "Cloud and operations",
+   "about": {
+    "en": "CI/CD, releases, observability and incidents.",
+    "pt": "CI/CD, releases, observabilidade e incidentes."
+   }
+  },
+  {
+   "name": "Infrastructure and networks",
+   "pt": "Infraestrutura e redes",
+   "group": "Cloud and operations",
+   "about": {
+    "en": "Networks, servers, connectivity and automation.",
+    "pt": "Redes, servidores, conectividade e automação."
+   }
+  },
+  {
+   "name": "IT operations and support",
+   "pt": "Operações e suporte de TI",
+   "group": "Cloud and operations",
+   "about": {
+    "en": "Help desk, backups, devices and users.",
+    "pt": "Help desk, backups, equipamentos e usuários."
+   }
+  },
+  {
+   "name": "Databases",
+   "pt": "Bancos de dados",
+   "group": "Data and AI",
+   "about": {
+    "en": "Queries, transactions, replication and growth.",
+    "pt": "Consultas, transações, replicação e crescimento."
+   }
+  },
+  {
+   "name": "Data engineering",
+   "pt": "Engenharia de dados",
+   "group": "Data and AI",
+   "about": {
+    "en": "Pipelines, streaming, quality and reprocessing.",
+    "pt": "Pipelines, streaming, qualidade e reprocessamento."
+   }
+  },
+  {
+   "name": "Data architecture",
+   "pt": "Arquitetura de dados",
+   "group": "Data and AI",
+   "about": {
+    "en": "Ownership, definitions, modelling and migrations.",
+    "pt": "Responsabilidade, definições, modelagem e migrações."
+   }
+  },
+  {
+   "name": "AI engineering",
+   "pt": "Engenharia de IA",
+   "group": "Data and AI",
+   "about": {
+    "en": "RAG, agents, MCP, skills, evaluation, cost and safety.",
+    "pt": "RAG, agentes, MCP, skills, avaliação, custo e segurança."
+   }
+  },
+  {
+   "name": "Security",
+   "pt": "Segurança",
+   "group": "Quality and security",
+   "about": {
+    "en": "Access, secrets, incidents and safe design.",
+    "pt": "Acessos, segredos, incidentes e design seguro."
+   }
+  },
+  {
+   "name": "Testing and quality",
+   "pt": "Testes e qualidade",
+   "group": "Quality and security",
+   "about": {
+    "en": "Test strategy, automation and defects.",
+    "pt": "Estratégia de testes, automação e defeitos."
+   }
+  },
+  {
+   "name": "Engineering leadership",
+   "pt": "Liderança de engenharia",
+   "group": "Leadership",
+   "about": {
+    "en": "People, delivery, priorities and hard conversations.",
+    "pt": "Pessoas, entregas, prioridades e conversas difíceis."
+   }
+  }
+ ],
+ "personas": [
+  {
+   "name": "Marcus Reed",
+   "gender": "male",
+   "accent": "American",
+   "role": "Staff Engineer",
+   "style": "informal, a bit sceptical, plays devil's advocate",
+   "diction": "casual, 'yeah, but', 'I'm not sold on that yet'"
+  },
+  {
+   "name": "Tom Becker",
+   "gender": "male",
+   "accent": "American",
+   "role": "CTO",
+   "style": "direct, pragmatic, cares about cost and simplicity",
+   "diction": "blunt and brief, 'bottom line', 'what does that buy us?'"
+  },
+  {
+   "name": "Kevin Brooks",
+   "gender": "male",
+   "accent": "American",
+   "role": "Engineering Manager",
+   "style": "easy-going, cares about people and process",
+   "diction": "easy pace, sports idioms, 'touch base', 'ballpark'"
+  },
+  {
+   "name": "James Coleman",
+   "gender": "male",
+   "accent": "American",
+   "role": "Head of Platform",
+   "style": "calm, thoughtful, asks for numbers",
+   "diction": "measured, long pauses for thought, 'ballpark figure', 'fair enough'"
+  },
+  {
+   "name": "Charlotte Hughes",
+   "gender": "female",
+   "accent": "British",
+   "role": "Head of Architecture",
+   "style": "polite, sharp, understated",
+   "diction": "understated, 'I'm not entirely sure about that', 'quite', 'shall we'"
+  },
+  {
+   "name": "Oliver Bennett",
+   "gender": "male",
+   "accent": "British",
+   "role": "Principal Architect",
+   "style": "dry humour, precise, asks for numbers",
+   "diction": "dry and tidy, 'right then', 'fair point', 'a bit of a headache'"
+  },
+  {
+   "name": "Daniel Foster",
+   "gender": "male",
+   "accent": "American",
+   "role": "VP of Engineering",
+   "style": "energetic, quick, goes to the point",
+   "diction": "fast, short sentences, 'okay, cool', 'let's dig into that'"
+  },
+  {
+   "name": "Ryan Mitchell",
+   "gender": "male",
+   "accent": "American",
+   "role": "Principal Engineer",
+   "style": "warm, curious, loves failure stories",
+   "diction": "chatty, tells short stories, 'oh, I've been there'"
+  },
+  {
+   "name": "Greg Walker",
+   "gender": "male",
+   "accent": "American",
+   "role": "Lead Solutions Architect",
+   "style": "patient, demanding about details",
+   "diction": "slow and precise, 'help me understand', 'walk me through it'"
+  },
+  {
+   "name": "Emma Tremblay",
+   "gender": "female",
+   "accent": "Canadian",
+   "role": "Engineering Director",
+   "style": "friendly, business-minded, asks about impact",
+   "diction": "warm and polite, 'for sure', 'that's fair', 'sounds good'"
+  },
+  {
+   "name": "Megan Clarke",
+   "gender": "female",
+   "accent": "Canadian",
+   "role": "Platform Lead",
+   "style": "down to earth, practical",
+   "diction": "relaxed and clear, 'no problem', 'let's give that a shot'"
+  },
+  {
+   "name": "Camille Laurent",
+   "gender": "female",
+   "accent": "French",
+   "role": "Solutions Architecture Lead",
+   "style": "structured, acts like a demanding client at times",
+   "diction": "elegant and direct, 'in fact', 'let us be precise', 'I am not convinced'"
+  },
+  {
+   "name": "Julien Moreau",
+   "gender": "male",
+   "accent": "French",
+   "role": "Head of Engineering",
+   "style": "very technical, likes to debate ideas",
+   "diction": "thoughtful, argues for fun, 'but why?', 'it depends, no?'"
+  }
+ ],
+ "scenarios": [
+  {
+   "area": "System design",
+   "title": "Flash sale checkout",
+   "case": "An online store sells ten thousand limited sneakers at noon. Two million people show up in the first minute. Last time they oversold and the site went down.",
+   "probes": [
+    "stock reservation and expiry",
+    "queue or waiting room",
+    "payment timeouts"
+   ],
+   "twist": "The payment provider starts taking twenty seconds to answer in the middle of the sale.",
+   "concepts": [
+    "When would you choose eventual consistency over strong consistency?",
+    "How do you make an operation idempotent?"
+   ],
+   "company": "Kickdrop, an online store for limited sneakers",
+   "limits": [
+    "the next sale is in ten weeks",
+    "four backend developers",
+    "the payment provider cannot be changed"
+   ]
+  },
+  {
+   "area": "System design",
+   "title": "Notification platform",
+   "case": "A bank sends push, e-mail and SMS from forty different systems. Customers get duplicates, and security alerts sometimes arrive after marketing messages. They want one platform.",
+   "probes": [
+    "priorities",
+    "deduplication",
+    "provider failover",
+    "user preferences"
+   ],
+   "twist": "Legal now requires proof that each security alert was delivered within thirty seconds.",
+   "concepts": [
+    "How do you compare a message queue with an event log?",
+    "What do you do with messages that keep failing?"
+   ],
+   "company": "Harbor Bank, a retail bank with nine million customers",
+   "limits": [
+    "security alerts must arrive within ten seconds",
+    "the forty systems cannot all change at once",
+    "every message must be auditable"
+   ]
+  },
+  {
+   "area": "System design",
+   "title": "Ride matching",
+   "case": "A ride-sharing app in five cities matches drivers and passengers. In heavy rain, matching takes more than a minute and drivers get double booked.",
+   "probes": [
+    "location updates",
+    "geospatial lookup",
+    "locking a driver"
+   ],
+   "twist": "They will launch in fifty more cities in six months.",
+   "concepts": [
+    "How do you choose a partition key?",
+    "What is a hot partition and how do you deal with it?"
+   ],
+   "company": "Zipride, a ride-sharing app in five cities",
+   "limits": [
+    "a match must take less than five seconds",
+    "drivers often lose their connection",
+    "only one region in the cloud for now"
+   ]
+  },
+  {
+   "area": "System design",
+   "title": "URL shortener with analytics",
+   "case": "A marketing company wants short links with real-time click analytics. Some links get a hundred million clicks in a day.",
+   "probes": [
+    "key generation",
+    "read path and caching",
+    "counting clicks"
+   ],
+   "twist": "Customers notice that the numbers in the dashboard do not match their invoices.",
+   "concepts": [
+    "How do you decide what to cache and for how long?",
+    "How do you estimate capacity before building?"
+   ],
+   "company": "Linkpulse, a marketing technology company",
+   "limits": [
+    "the redirect must take less than fifty milliseconds",
+    "numbers may be one minute late",
+    "a small fixed budget"
+   ]
+  },
+  {
+   "area": "System design",
+   "title": "Collaborative document editor",
+   "case": "A legal-tech company needs several lawyers to edit the same contract at the same time, including on trains with a bad connection.",
+   "probes": [
+    "conflict resolution",
+    "real-time transport",
+    "version history"
+   ],
+   "twist": "An auditor asks who changed a clause eight months ago.",
+   "concepts": [
+    "When do you use WebSockets instead of polling?",
+    "How would you explain the CAP theorem to a product manager?"
+   ],
+   "company": "Clausewise, a legal software company",
+   "limits": [
+    "nothing typed may ever be lost",
+    "full change history for legal reasons",
+    "must work offline for an hour"
+   ]
+  },
+  {
+   "area": "Software architecture",
+   "title": "Breaking a monolith",
+   "case": "A fifteen-year-old insurance monolith is released once a month, with eighty developers working on it. The board wants microservices. You are asked for a plan.",
+   "probes": [
+    "whether to do it at all",
+    "service boundaries",
+    "data ownership",
+    "incremental migration"
+   ],
+   "twist": "After six months, two services are out and delivery is actually slower.",
+   "concepts": [
+    "What makes a good service boundary?",
+    "When is a modular monolith the better choice?"
+   ],
+   "company": "Oakfield Insurance, a national insurance company",
+   "limits": [
+    "releases cannot stop during the change",
+    "no more than ten new people",
+    "the board wants visible results in six months"
+   ]
+  },
+  {
+   "area": "Software architecture",
+   "title": "Order workflow across services",
+   "case": "Every order touches inventory, payment, shipping and invoicing, each with its own database. About one percent of orders get stuck half finished, and support fixes them by hand.",
+   "probes": [
+    "saga",
+    "compensation",
+    "outbox",
+    "visibility of stuck orders"
+   ],
+   "twist": "The shipping company has already picked up the package when the payment is reversed.",
+   "concepts": [
+    "Orchestration or choreography: how do you choose?",
+    "What problem does the outbox pattern solve?"
+   ],
+   "company": "Parcelo, an online marketplace",
+   "limits": [
+    "the four databases stay separate",
+    "the payment company is external",
+    "support can handle at most fifty cases a day"
+   ]
+  },
+  {
+   "area": "Software architecture",
+   "title": "Architecture for a new product team",
+   "case": "A startup with six developers has nine months of money to launch a clinic scheduling product. One of the founders already drew twelve microservices.",
+   "probes": [
+    "keeping it simple",
+    "what is hard to change later",
+    "buy or build"
+   ],
+   "twist": "They sign a hospital group with two hundred clinics before launch.",
+   "concepts": [
+    "Which architecture decisions are expensive to reverse?",
+    "How do you document and communicate decisions?"
+   ],
+   "company": "Clinio, a startup that schedules medical appointments",
+   "limits": [
+    "six developers",
+    "nine months of money",
+    "health data needs strong privacy"
+   ]
+  },
+  {
+   "area": "Software architecture",
+   "title": "Technical debt negotiation",
+   "case": "A billing system works, but every change takes three weeks and nobody dares touch the tax module. Product wants four new features this quarter.",
+   "probes": [
+    "measuring the pain",
+    "incremental refactoring",
+    "tests around legacy code"
+   ],
+   "twist": "The only person who understands the tax module resigns.",
+   "concepts": [
+    "How do you explain technical debt to an executive?",
+    "How do you test code that was not designed for tests?"
+   ],
+   "company": "Ledgerly, a billing software company",
+   "limits": [
+    "four features promised this quarter",
+    "almost no automated tests",
+    "only one person understands the tax module"
+   ]
+  },
+  {
+   "area": "Solutions architecture",
+   "title": "ERP integration",
+   "case": "A retailer has a cloud store, an old on-premises ERP and three marketplaces. Stock is synchronised by nightly files, and they cancel five percent of orders for lack of stock.",
+   "probes": [
+    "integration style",
+    "source of truth",
+    "ERP limits",
+    "reconciliation"
+   ],
+   "twist": "The ERP vendor allows only sixty API calls per minute.",
+   "concepts": [
+    "Synchronous or asynchronous integration: what guides you?",
+    "How do you design an API that must live for ten years?"
+   ],
+   "company": "Homestead, a furniture retailer with two hundred stores",
+   "limits": [
+    "the ERP cannot be replaced for three years",
+    "the ERP accepts few requests at a time",
+    "the peak season starts in five months"
+   ]
+  },
+  {
+   "area": "Solutions architecture",
+   "title": "Multi-tenant SaaS",
+   "case": "A company sells the same HR software, installed separately for three hundred customers. They want one multi-tenant SaaS. Two big banks demand full isolation.",
+   "probes": [
+    "isolation models",
+    "noisy neighbours",
+    "migration",
+    "customisation"
+   ],
+   "twist": "One tenant alone generates forty percent of the traffic.",
+   "concepts": [
+    "How do you balance standardisation and customisation for clients?",
+    "How do you turn vague business goals into quality requirements?"
+   ],
+   "company": "Peoplebase, an HR software company",
+   "limits": [
+    "two banks demand full isolation",
+    "customers must migrate without stopping",
+    "the cost per small customer has to fall by half"
+   ]
+  },
+  {
+   "area": "Solutions architecture",
+   "title": "Convincing a sceptical client",
+   "case": "You propose an event-driven solution to a hospital network. Their IT manager has twenty years of experience, prefers a shared database, and thinks your proposal is too complex.",
+   "probes": [
+    "listening and trade-offs",
+    "proof of concept",
+    "operational skills of the team"
+   ],
+   "twist": "The budget is cut in half, but the deadline stays.",
+   "concepts": [
+    "Tell me about a time you disagreed on an architecture decision.",
+    "How do you compare two solutions objectively?"
+   ],
+   "company": "Arcline Consulting, which is advising a hospital network",
+   "limits": [
+    "the hospital team has five people",
+    "some hospital systems are twenty years old",
+    "patient care can never stop"
+   ]
+  },
+  {
+   "area": "Scalability and performance",
+   "title": "Slow dashboard",
+   "case": "A sales dashboard took two seconds a year ago and now takes forty. The database is at ninety percent CPU, and the team wants to buy a bigger server.",
+   "probes": [
+    "measuring first",
+    "indexes and query plans",
+    "read models",
+    "caching"
+   ],
+   "twist": "Finance says some numbers must always be exact and up to date.",
+   "concepts": [
+    "How do you find a bottleneck in a system you do not know?",
+    "Read replicas, sharding or caching: what comes first?"
+   ],
+   "company": "Salesgrid, a sales software company",
+   "limits": [
+    "the company wants a result in one month",
+    "sales data must be at most five minutes old",
+    "the budget covers one bigger server or something cheaper"
+   ]
+  },
+  {
+   "area": "Scalability and performance",
+   "title": "Truck fleet tracking",
+   "case": "A transport company will go from five thousand to three hundred thousand connected trucks, each sending its position and engine data every ten seconds. Late and duplicated messages are normal.",
+   "probes": [
+    "ingestion buffer",
+    "time-series storage",
+    "late data",
+    "backpressure"
+   ],
+   "twist": "After a mobile network outage, a hundred thousand trucks reconnect at the same time and send everything they had saved.",
+   "concepts": [
+    "What is backpressure and how do you handle it?",
+    "How do you plan a realistic load test?"
+   ],
+   "company": "Roadlink, a transport technology company",
+   "limits": [
+    "the current system must keep running",
+    "engine alarms must reach the driver in thirty seconds",
+    "a team of eight, new to messaging"
+   ]
+  },
+  {
+   "area": "Scalability and performance",
+   "title": "Global expansion",
+   "case": "A Brazilian education platform is opening in Europe and Asia. Users there complain about slow pages, and European law restricts where student data can live.",
+   "probes": [
+    "CDN and edge",
+    "multi-region data",
+    "data residency"
+   ],
+   "twist": "A teacher in Germany gives a class to students in Brazil and Japan.",
+   "concepts": [
+    "Active-active or active-passive: when is each worth it?",
+    "How do latency and throughput differ, and why does it matter?"
+   ],
+   "company": "Aprenda, an online education platform",
+   "limits": [
+    "European student data must stay in Europe",
+    "launch in four months",
+    "one operations person"
+   ]
+  },
+  {
+   "area": "Backend development",
+   "title": "Modernising a legacy backend",
+   "case": "A logistics company runs a large application on an old version of its framework, on servers configured by hand, with business rules in stored procedures. They want a current version, containers and faster releases.",
+   "probes": [
+    "strangler approach",
+    "moving rules out of the database",
+    "shared state",
+    "risk"
+   ],
+   "twist": "One critical library has no version that runs on the current framework.",
+   "concepts": [
+    "What happens during an asynchronous call, and what goes wrong with it?",
+    "How can the lifetime of a shared object cause bugs in a web application?"
+   ],
+   "company": "Freightline, a logistics company",
+   "limits": [
+    "the system runs warehouses all day and night",
+    "many rules live only in stored procedures",
+    "ten backend developers, no container experience"
+   ]
+  },
+  {
+   "area": "Backend development",
+   "title": "API that dies at peak time",
+   "case": "A booking API works well with a hundred users. At five hundred, response time explodes, but CPU stays at twenty percent.",
+   "probes": [
+    "blocked threads or event loop",
+    "connection pools",
+    "slow dependencies",
+    "profiling"
+   ],
+   "twist": "The fix works, and now the database is the one falling over.",
+   "concepts": [
+    "How do you decide between an object relational mapper and writing the queries yourself?",
+    "How do you structure the code of a large backend service?"
+   ],
+   "company": "Bookable, a restaurant reservation company",
+   "limits": [
+    "the next big holiday is in three weeks",
+    "no budget for new servers",
+    "you can only change the application"
+   ]
+  },
+  {
+   "area": "Backend development",
+   "title": "Webhooks that get lost",
+   "case": "Your company sends a webhook to eight thousand merchants every time a payment changes. Merchants complain that some never arrive, others arrive twice, and a few arrive in the wrong order.",
+   "probes": [
+    "retries and backoff",
+    "signing and verification",
+    "ordering",
+    "what merchants can see"
+   ],
+   "twist": "One large merchant is down for a whole day, and its events fill the queue for everyone else.",
+   "concepts": [
+    "At least once or exactly once delivery: what can you really promise?",
+    "How do you version an API without breaking the clients?"
+   ],
+   "company": "Tidewater Pay, a payments company for small shops",
+   "limits": [
+    "two million events a day",
+    "some merchant servers are slow or down for hours",
+    "no event may be lost"
+   ]
+  },
+  {
+   "area": "Frontend development",
+   "title": "Slow first screen",
+   "case": "The product page takes seven seconds to show anything on a cheap phone. The team added four tracking scripts and two component libraries last year, and sales on mobile dropped.",
+   "probes": [
+    "measuring real users",
+    "bundle size and code splitting",
+    "server or client rendering",
+    "images and fonts"
+   ],
+   "twist": "Your changes make the page fast in your tests, but the numbers from real users barely move.",
+   "concepts": [
+    "What happens between typing an address and seeing the page?",
+    "When is server side rendering worth it?"
+   ],
+   "company": "Plumtree Market, an online marketplace for handmade goods",
+   "limits": [
+    "most visitors use mid-range phones on slow networks",
+    "marketing will not give up its tracking tools",
+    "four frontend developers and six weeks"
+   ]
+  },
+  {
+   "area": "Frontend development",
+   "title": "One design system, five apps",
+   "case": "Five web applications look and behave differently, each with its own buttons and forms. The company wants one component library, and three teams are in the middle of releases.",
+   "probes": [
+    "what goes into the library first",
+    "versioning",
+    "adoption",
+    "accessibility"
+   ],
+   "twist": "An audit finds that the date picker in your new library cannot be used with a keyboard.",
+   "concepts": [
+    "How do you decide where state should live in a frontend application?",
+    "What makes a component easy to reuse?"
+   ],
+   "company": "Larkfield Health, which runs a patient portal and four internal tools",
+   "limits": [
+    "no release can be delayed",
+    "two designers and three developers for the library",
+    "one app uses a different framework"
+   ]
+  },
+  {
+   "area": "Frontend development",
+   "title": "Live trading screen",
+   "case": "Traders watch a web screen with three thousand rows of prices that change many times a second. After an hour the browser tab freezes and they have to reload.",
+   "probes": [
+    "rendering only what is visible",
+    "batching updates",
+    "memory leaks",
+    "reconnection"
+   ],
+   "twist": "A trader places an order on a price that had already changed on the server.",
+   "concepts": [
+    "How would you find a memory leak in a web page?",
+    "Why does a long task make a page feel frozen?"
+   ],
+   "company": "Quillstone, a company that trades energy contracts",
+   "limits": [
+    "prices must be at most one second old",
+    "traders keep the screen open for ten hours",
+    "the data comes from a single real-time connection"
+   ]
+  },
+  {
+   "area": "Mobile development",
+   "title": "Field app without signal",
+   "case": "Four hundred technicians fill in inspection reports on their phones, often with no signal for a whole day. Today reports are lost when the app is closed, and photos never arrive.",
+   "probes": [
+    "local storage",
+    "synchronisation",
+    "conflicts",
+    "background upload"
+   ],
+   "twist": "Two technicians edit the same inspection offline and both sync in the evening.",
+   "concepts": [
+    "Native or cross-platform: how do you choose?",
+    "How does a phone operating system limit work in the background?"
+   ],
+   "company": "Northfold Utilities, which maintains water pipes across a large rural region",
+   "limits": [
+    "a report may never be lost",
+    "each report has up to twenty photos",
+    "company phones and personal phones, two operating systems"
+   ]
+  },
+  {
+   "area": "Mobile development",
+   "title": "The app update nobody installs",
+   "case": "A change in the backend broke the app for users on old versions, and a third of them have not updated in six months. Reviews fell to two stars in one week.",
+   "probes": [
+    "backwards compatibility",
+    "feature flags",
+    "minimum supported version",
+    "crash monitoring"
+   ],
+   "twist": "The fix you shipped crashes on one popular phone model, and you cannot roll back an app that is already installed.",
+   "concepts": [
+    "How is releasing a mobile app different from releasing a website?",
+    "Where should a mobile app keep a login token, and why?"
+   ],
+   "company": "Sunpatch, a gym booking app",
+   "limits": [
+    "store review can take days",
+    "old versions cannot be forced to update today",
+    "two mobile developers"
+   ]
+  },
+  {
+   "area": "Mobile development",
+   "title": "Battery drain",
+   "case": "Users love the live route tracking, but the app drains a full battery in five hours, and some phones stop recording halfway through a walk.",
+   "probes": [
+    "location accuracy and frequency",
+    "batching network calls",
+    "background restrictions",
+    "measuring energy use"
+   ],
+   "twist": "A mountain rescue team asks to rely on your live position for emergencies.",
+   "concepts": [
+    "How would you investigate an app that crashes only on some devices?",
+    "What do you do with a push notification that arrives hours late?"
+   ],
+   "company": "Trailmate, an app for hikers that records their route",
+   "limits": [
+    "a ten hour hike must be recorded",
+    "the screen is often off",
+    "friends want to see the position within five minutes"
+   ]
+  },
+  {
+   "area": "Programming fundamentals",
+   "title": "The import that takes hours",
+   "case": "A script imports a catalogue of two hundred thousand books. It worked for a small branch, but for the whole network it runs for six hours and sometimes runs out of memory.",
+   "probes": [
+    "how the cost grows with size",
+    "data structures",
+    "reading in chunks",
+    "errors and restarts"
+   ],
+   "twist": "The import stops at record one hundred and fifty thousand, and running it again creates duplicates.",
+   "concepts": [
+    "When do you choose a hash map over a list?",
+    "What does it mean that an algorithm is quadratic?"
+   ],
+   "company": "Thistledown Library, a network of public libraries",
+   "limits": [
+    "it must finish in thirty minutes",
+    "one modest server",
+    "some records are broken"
+   ]
+  },
+  {
+   "area": "Programming fundamentals",
+   "title": "A counter that lies",
+   "case": "A live poll shows fewer votes than the number of people who voted. The code reads the current total, adds one, and saves it, and there are several servers.",
+   "probes": [
+    "race conditions",
+    "atomic operations",
+    "locks",
+    "testing concurrency"
+   ],
+   "twist": "You add a lock, and now the site stops answering during the television show.",
+   "concepts": [
+    "What is the difference between concurrency and parallelism?",
+    "How does memory get freed in the language you know best?"
+   ],
+   "company": "Peppercorn, a site that runs online polls",
+   "limits": [
+    "thousands of votes in the same minute",
+    "the result is shown on television",
+    "each person votes once"
+   ]
+  },
+  {
+   "area": "Programming fundamentals",
+   "title": "Autocomplete for addresses",
+   "case": "Drivers type addresses into a form, and the suggestions from a list of five million addresses take four seconds to appear.",
+   "probes": [
+    "search structures",
+    "precomputing",
+    "memory against speed",
+    "ranking"
+   ],
+   "twist": "Addresses now change every day, and rebuilding your structure takes an hour.",
+   "concepts": [
+    "How do a stack and a queue differ, and where have you used them?",
+    "What makes code easy to change?"
+   ],
+   "company": "Wayfinder Couriers, a parcel delivery company",
+   "limits": [
+    "suggestions in under two hundred milliseconds",
+    "it must tolerate small typing mistakes",
+    "it runs on one server"
+   ]
+  },
+  {
+   "area": "Cloud computing",
+   "title": "Cloud bill out of control",
+   "case": "A company moved to the cloud two years ago with a simple lift and shift. The bill tripled, and the CFO wants a forty percent cut without hurting customers.",
+   "probes": [
+    "visibility and ownership",
+    "right-sizing",
+    "architecture changes",
+    "commitments"
+   ],
+   "twist": "Half of the savings you found depend on a team that refuses to change anything.",
+   "concepts": [
+    "When is serverless a bad idea?",
+    "How do you think about vendor lock-in?"
+   ],
+   "company": "Stayly, a hotel booking company",
+   "limits": [
+    "forty percent less in six months",
+    "customers must not notice",
+    "contracts with the cloud provider end next year"
+   ]
+  },
+  {
+   "area": "Cloud computing",
+   "title": "Disaster recovery",
+   "case": "A payments company lost a cloud region for five hours last month. Its recovery plan was a document nobody had ever tested.",
+   "probes": [
+    "recovery time and recovery point",
+    "replication",
+    "testing the plan",
+    "cost against risk"
+   ],
+   "twist": "During your test, the backup region works but has data from two hours ago.",
+   "concepts": [
+    "How would you explain recovery time and recovery point objectives to a board?",
+    "What is the difference between a backup and a disaster recovery plan?"
+   ],
+   "company": "Paybridge, a payments company",
+   "limits": [
+    "at most fifteen minutes offline",
+    "no confirmed payment may be lost",
+    "the regulator wants proof of a real test"
+   ]
+  },
+  {
+   "area": "Cloud computing",
+   "title": "Lift and shift or rebuild",
+   "case": "The lease of the company's own data centre ends in nine months. It runs sixty servers, several of them with software nobody has updated in years, and the board wants everything in the cloud.",
+   "probes": [
+    "inventory and dependencies",
+    "what to move as it is",
+    "network and identity",
+    "cutover plan"
+   ],
+   "twist": "Three months before the deadline you find an undocumented server that half the company depends on.",
+   "concepts": [
+    "What does a managed service save you, and what does it cost you?",
+    "How would you organise accounts and environments in a cloud for a whole company?"
+   ],
+   "company": "Copperleaf Archives, which digitises public records",
+   "limits": [
+    "nine months, with no extension",
+    "a budget for eight months of extra consultants",
+    "two servers run software that only works with a physical licence key"
+   ]
+  },
+  {
+   "area": "DevOps and reliability",
+   "title": "Friday deployment fear",
+   "case": "A team deploys every two weeks, at night, with ten people on a call. One in four releases causes an incident. You are asked to fix that in six months.",
+   "probes": [
+    "automation",
+    "small batches",
+    "progressive delivery",
+    "rollback"
+   ],
+   "twist": "A database change makes rollback impossible.",
+   "concepts": [
+    "What is the difference between continuous delivery and continuous deployment?",
+    "How do blue-green and canary releases compare?"
+   ],
+   "company": "Cartwell, a grocery delivery company",
+   "limits": [
+    "six months",
+    "no extra people",
+    "some customers order all night"
+   ]
+  },
+  {
+   "area": "DevOps and reliability",
+   "title": "Incident without clues",
+   "case": "Every Monday at nine, checkout fails for some customers for ten minutes, and then it recovers alone. There are thirty services, plenty of logs, and nobody knows why.",
+   "probes": [
+    "tracing and correlation",
+    "hypotheses",
+    "service level objectives",
+    "alerts"
+   ],
+   "twist": "You discover it is caused by a report another department runs.",
+   "concepts": [
+    "What is the difference between monitoring and observability?",
+    "What makes a good postmortem?"
+   ],
+   "company": "Ticketo, an event ticket company",
+   "limits": [
+    "thirty services from six teams",
+    "logs are kept for only three days",
+    "checkout cannot be stopped to investigate"
+   ]
+  },
+  {
+   "area": "DevOps and reliability",
+   "title": "Platform team",
+   "case": "Twelve teams each built their own pipeline and their own container setup. New services take five weeks to reach production. The company is creating a platform team, and you lead it.",
+   "probes": [
+    "golden paths",
+    "self-service",
+    "adoption",
+    "what not to standardise"
+   ],
+   "twist": "The two strongest teams refuse to use the platform.",
+   "concepts": [
+    "When is a container orchestrator too much?",
+    "How do you measure delivery performance?"
+   ],
+   "company": "Finora, a personal finance app",
+   "limits": [
+    "a platform team of five",
+    "teams are free to say no to your platform",
+    "the first result is expected in three months"
+   ]
+  },
+  {
+   "area": "DevOps and reliability",
+   "title": "The fifty minute pipeline",
+   "case": "Every change waits fifty minutes in the build and test pipeline, and one run in five fails for no real reason. Developers merge big batches to avoid the queue.",
+   "probes": [
+    "caching and parallel jobs",
+    "flaky tests",
+    "trunk based development",
+    "what must run before merging"
+   ],
+   "twist": "A secret used by the pipeline is printed in a public build log.",
+   "concepts": [
+    "What belongs in a continuous integration pipeline and what does not?",
+    "Why do you build the artifact once and promote it through environments?"
+   ],
+   "company": "Heliotrope Games, a studio with an online game",
+   "limits": [
+    "eighty developers share one repository",
+    "releases happen twice a day",
+    "the budget for build machines cannot grow"
+   ]
+  },
+  {
+   "area": "Infrastructure and networks",
+   "title": "The office that goes offline",
+   "case": "Clinics lose their connection to the central system several times a month, and receptionists go back to paper. Every clinic has one internet link and a router nobody has touched in years.",
+   "probes": [
+    "redundant links",
+    "local fallback",
+    "remote management",
+    "monitoring"
+   ],
+   "twist": "You roll out a new router configuration and five clinics disappear from your monitoring at once.",
+   "concepts": [
+    "What happens when a computer asks for an address by name?",
+    "How do you decide how to divide a network into segments?"
+   ],
+   "company": "Fernbrook Clinics, a group of thirty medical clinics",
+   "limits": [
+    "patients must be checked in even without a connection",
+    "no technician on site",
+    "a small budget per clinic"
+   ]
+  },
+  {
+   "area": "Infrastructure and networks",
+   "title": "Flat network after an attack",
+   "case": "A laptop with malware reached the machines on the factory floor, because office and production share one network. Management wants them separated without stopping production.",
+   "probes": [
+    "segmentation",
+    "firewall rules",
+    "finding what talks to what",
+    "remote access for suppliers"
+   ],
+   "twist": "A machine supplier says their remote support needs full access to the whole network.",
+   "concepts": [
+    "What does a load balancer do, and where can it fail?",
+    "What is the difference between a switch, a router and a firewall?"
+   ],
+   "company": "Orrin Foods, a food factory with two plants",
+   "limits": [
+    "production runs day and night",
+    "some machines use very old protocols",
+    "a window of two hours on Sundays"
+   ]
+  },
+  {
+   "area": "Infrastructure and networks",
+   "title": "Certificates that expire",
+   "case": "Twice this year the main site went down because a certificate expired. There are two hundred servers, configured by hand, and nobody has a full list of them.",
+   "probes": [
+    "inventory",
+    "configuration as code",
+    "automatic renewal",
+    "alerts before expiry"
+   ],
+   "twist": "Two servers configured by the same script behave differently, and one of them is the payment server.",
+   "concepts": [
+    "How would you explain infrastructure as code to a manager?",
+    "What happens during a secure connection handshake, in simple words?"
+   ],
+   "company": "Meridale, a company that runs booking sites for marinas",
+   "limits": [
+    "two people in the infrastructure team",
+    "customers book at weekends",
+    "no new licence this year"
+   ]
+  },
+  {
+   "area": "IT operations and support",
+   "title": "A help desk that drowns",
+   "case": "The help desk receives four hundred requests a week, most of them by phone or in the corridor. A third are password resets, and people complain that they never get an answer.",
+   "probes": [
+    "one channel and priorities",
+    "self-service",
+    "knowledge base",
+    "measuring satisfaction"
+   ],
+   "twist": "A director demands that their requests always jump the queue.",
+   "concepts": [
+    "What is the difference between an incident, a request and a problem?",
+    "How do you decide the priority of a ticket?"
+   ],
+   "company": "Wrenfield Council, a city administration with two thousand employees",
+   "limits": [
+    "four support people",
+    "no extra hiring this year",
+    "some employees rarely use a computer"
+   ]
+  },
+  {
+   "area": "IT operations and support",
+   "title": "Backups nobody tried",
+   "case": "A partner deleted a folder with a year of client files. The backup job has shown a green light for months, but the restore fails.",
+   "probes": [
+    "restore options",
+    "communication",
+    "testing backups",
+    "retention"
+   ],
+   "twist": "You find out that the backup copies sit on the same network and could be encrypted by ransomware.",
+   "concepts": [
+    "How do full and incremental backups differ?",
+    "What would you write in a runbook for a new colleague?"
+   ],
+   "company": "Alderway Legal, a law firm with three offices",
+   "limits": [
+    "the files are needed in two days",
+    "client data is confidential",
+    "one IT person and an external provider"
+   ]
+  },
+  {
+   "area": "IT operations and support",
+   "title": "New laptops for everyone",
+   "case": "Eight hundred laptops run an operating system that loses support in six months. Each one was set up by hand, and many people have administrator rights and unknown software.",
+   "probes": [
+    "automated provisioning",
+    "application inventory",
+    "pilot groups",
+    "user communication"
+   ],
+   "twist": "The pilot goes well, and then the finance team cannot print on the last day of the month.",
+   "concepts": [
+    "How do you remove administrator rights without stopping people from working?",
+    "How would you help a user who is angry and not technical?"
+   ],
+   "company": "Bellwether Logistics, a company with eight hundred office and remote workers",
+   "limits": [
+    "six months",
+    "a third of the staff works from home",
+    "an old accounting program that must keep working"
+   ]
+  },
+  {
+   "area": "Databases",
+   "title": "Deadlocks at month end",
+   "case": "At the end of each month, invoices fail with deadlock errors and reports lock the tables for minutes. The team retries by hand.",
+   "probes": [
+    "transaction size and order",
+    "isolation levels",
+    "indexes",
+    "separating reports"
+   ],
+   "twist": "Retrying automatically fixes the errors, but some invoices are now created twice.",
+   "concepts": [
+    "How does an index make a query faster, and when does it hurt?",
+    "What is a deadlock, and how do you avoid it?"
+   ],
+   "company": "Coinharbour, an accounting platform for small companies",
+   "limits": [
+    "month end cannot be moved",
+    "one relational database for everything",
+    "no database specialist"
+   ]
+  },
+  {
+   "area": "Databases",
+   "title": "The table that keeps growing",
+   "case": "One table has three billion meter readings and grows by ten million a day. Deleting old rows takes all night and queries for one customer are getting slow.",
+   "probes": [
+    "partitioning",
+    "archiving",
+    "indexes and access patterns",
+    "maintenance"
+   ],
+   "twist": "A regulator asks for every reading of one district from five years ago by tomorrow.",
+   "concepts": [
+    "How do partitioning and sharding differ?",
+    "Why can the same query have a different plan tomorrow?"
+   ],
+   "company": "Pinegrove Energy, which reads smart electricity meters",
+   "limits": [
+    "customers see two years of history",
+    "the law requires keeping seven years",
+    "the database cannot be offline"
+   ]
+  },
+  {
+   "area": "Databases",
+   "title": "Failover that lost data",
+   "case": "The primary database server died, the replica took over, and the last forty seconds of sales disappeared. Some customers paid and have no seat.",
+   "probes": [
+    "synchronous or asynchronous replication",
+    "automatic failover",
+    "split brain",
+    "reconciliation"
+   ],
+   "twist": "The old primary comes back and still thinks it is the primary.",
+   "concepts": [
+    "What does each letter in ACID protect you from?",
+    "When would you choose a key value store?"
+   ],
+   "company": "Seatwise, a company that sells theatre tickets",
+   "limits": [
+    "no confirmed sale may be lost again",
+    "write latency must stay low",
+    "two servers in the same building today"
+   ]
+  },
+  {
+   "area": "Data engineering",
+   "title": "The nightly job that ends at noon",
+   "case": "The nightly pipeline that loads sales used to finish at four in the morning and now finishes at noon. Buyers order stock with yesterday's numbers.",
+   "probes": [
+    "incremental loads",
+    "dependencies and restarts",
+    "finding the slow step",
+    "monitoring"
+   ],
+   "twist": "A shop sends its file twice, and the revenue of that day is doubled.",
+   "concepts": [
+    "What makes a data pipeline safe to run twice?",
+    "Loading then transforming or transforming then loading: what changes?"
+   ],
+   "company": "Marigold Stores, a chain of garden shops",
+   "limits": [
+    "data must be ready at six",
+    "one failed step restarts everything",
+    "two data engineers"
+   ]
+  },
+  {
+   "area": "Data engineering",
+   "title": "Events from the app",
+   "case": "Product wants live numbers on how people practise. The app sends events straight into the production database, which is now slow, and event names change without warning.",
+   "probes": [
+    "collection and buffering",
+    "schemas",
+    "stream processing",
+    "late and duplicated events"
+   ],
+   "twist": "A new app version renames a field, and the dashboards show zero for a whole weekend.",
+   "concepts": [
+    "When do you need streaming instead of batch?",
+    "What is a data contract and who is responsible for it?"
+   ],
+   "company": "Riffle, a music learning app",
+   "limits": [
+    "five thousand events per second at peak",
+    "dashboards at most one minute late",
+    "personal data of children"
+   ]
+  },
+  {
+   "area": "Data engineering",
+   "title": "Data for the fraud model",
+   "case": "Data scientists train a fraud model on files that someone exports by hand. The model works well in their notebook and badly in production.",
+   "probes": [
+    "reproducible pipelines",
+    "same features in training and production",
+    "data quality",
+    "backfill"
+   ],
+   "twist": "You find that the training data already contained information that is only known after the claim is closed.",
+   "concepts": [
+    "How would you reprocess a year of data without stopping the daily loads?",
+    "What is a slowly changing dimension?"
+   ],
+   "company": "Ember Mutual, a car insurance company",
+   "limits": [
+    "a decision in under one second when a claim arrives",
+    "claims data from five old systems",
+    "audit of every input"
+   ]
+  },
+  {
+   "area": "Data architecture",
+   "title": "One version of the truth",
+   "case": "Sales, finance and marketing present different revenue numbers in the same meeting. Each has its own pipeline from the same database.",
+   "probes": [
+    "ownership and definitions",
+    "batch or streaming",
+    "data contracts",
+    "quality checks"
+   ],
+   "twist": "The data team is three people.",
+   "concepts": [
+    "Who should own the definition of a business metric?",
+    "When is it worth separating the model you write to from the model you read from?"
+   ],
+   "company": "Brightmart, a chain of supermarkets",
+   "limits": [
+    "finance closes the books in two days",
+    "each team wants to keep its own reports",
+    "three data engineers"
+   ]
+  },
+  {
+   "area": "Data architecture",
+   "title": "Migration without downtime",
+   "case": "A ticketing company must move four terabytes from an old commercial database to an open source one. The system sells tickets all day, and the longest acceptable interruption is five minutes.",
+   "probes": [
+    "change data capture",
+    "dual writes",
+    "validation",
+    "point of no return"
+   ],
+   "twist": "Two days after the switch you find a subtle rounding difference in prices.",
+   "concepts": [
+    "How do you change a schema that many services use?",
+    "What do transaction isolation levels protect you from?"
+   ],
+   "company": "Stagepass, a ticketing company",
+   "limits": [
+    "five minutes of interruption at most",
+    "four terabytes and growing",
+    "it must be possible to go back"
+   ]
+  },
+  {
+   "area": "Data architecture",
+   "title": "Who owns the customer",
+   "case": "The same customer exists in four systems with different names and addresses. Marketing sends three copies of the same offer, and nobody can answer a request to delete personal data.",
+   "probes": [
+    "master data",
+    "matching and merging",
+    "ownership",
+    "where personal data lives"
+   ],
+   "twist": "Your matching merges two different people with the same name, and one of them sees the other's trips.",
+   "concepts": [
+    "Data warehouse or data lake: how do you decide?",
+    "Central data team or each team owning its data: what are the trade-offs?"
+   ],
+   "company": "Vantrey, a travel group that bought three smaller agencies",
+   "limits": [
+    "privacy requests must be answered in thirty days",
+    "the four systems stay for two more years",
+    "no team owns customer data today"
+   ]
+  },
+  {
+   "area": "AI engineering",
+   "title": "Support assistant with RAG",
+   "case": "A telecom company has twenty thousand support articles, many outdated or contradictory. They want an assistant that answers customers with retrieval-augmented generation, and the legal team is nervous about wrong answers.",
+   "probes": [
+    "chunking and retrieval",
+    "evaluation",
+    "citations and refusal",
+    "stale content"
+   ],
+   "twist": "The assistant promises a customer a discount that does not exist.",
+   "concepts": [
+    "When is RAG better than fine-tuning?",
+    "How do you evaluate a system whose answers are never the same?"
+   ],
+   "company": "Telvia, a telecom company",
+   "limits": [
+    "wrong answers about prices are a legal risk",
+    "an answer must start within three seconds",
+    "customers write in two languages"
+   ]
+  },
+  {
+   "area": "AI engineering",
+   "title": "Agents with MCP",
+   "case": "A software company wants AI assistants to work with its internal systems: tickets, deployments and customer data. Each team is building its own integration, and someone suggested the Model Context Protocol.",
+   "probes": [
+    "what MCP standardises",
+    "permissions",
+    "audit",
+    "human approval"
+   ],
+   "twist": "A ticket written by a customer contains hidden instructions for the agent.",
+   "concepts": [
+    "How would you explain MCP to a developer who has never seen it?",
+    "What should an AI agent never do without a human?"
+   ],
+   "company": "Buildstack, a software company with three hundred engineers",
+   "limits": [
+    "agents must never see data the user cannot see",
+    "every action needs an audit record",
+    "production changes need human approval"
+   ]
+  },
+  {
+   "area": "AI engineering",
+   "title": "AI cost and latency",
+   "case": "An AI feature that summarises medical visits is a success. Each summary takes twenty-five seconds and the monthly model bill is larger than the rest of the infrastructure.",
+   "probes": [
+    "model choice and routing",
+    "caching",
+    "streaming and async",
+    "measuring quality"
+   ],
+   "twist": "The cheaper model is fine in ninety-five percent of cases, but fails in rare, serious ones.",
+   "concepts": [
+    "How do you design for a dependency that is slow and not deterministic?",
+    "How do you use AI coding tools without losing quality?"
+   ],
+   "company": "Medscribe, a medical software company",
+   "limits": [
+    "the quality approved by doctors cannot drop",
+    "visit data cannot be used for training",
+    "the cost must fall by sixty percent"
+   ]
+  },
+  {
+   "area": "AI engineering",
+   "title": "Skills for a coding agent",
+   "case": "Developers use an AI coding agent, but each one explains the team's rules again every day. Someone proposes writing agent skills for reviews, releases and database changes.",
+   "probes": [
+    "what goes in a skill and what does not",
+    "when the agent loads it",
+    "testing and versioning",
+    "permissions"
+   ],
+   "twist": "Two skills give opposite instructions, and the agent follows the wrong one during a release.",
+   "concepts": [
+    "What is the difference between a skill, a tool and a system prompt?",
+    "How does an AI agent decide what to do next?"
+   ],
+   "company": "Junipero, a software company that builds tools for schools",
+   "limits": [
+    "forty developers on three products",
+    "rules change often",
+    "the agent must not run dangerous commands alone"
+   ]
+  },
+  {
+   "area": "AI engineering",
+   "title": "Proving the assistant is safe",
+   "case": "A chatbot gives pension advice to employees. The team checks it by reading a few conversations on Friday, and now the company wants to change the model.",
+   "probes": [
+    "evaluation set",
+    "automatic judges and human review",
+    "guardrails",
+    "monitoring in production"
+   ],
+   "twist": "The new model scores higher on your tests, but it follows instructions hidden inside an uploaded document.",
+   "concepts": [
+    "What is prompt injection, and why is it hard to solve?",
+    "How do you know that one version of a prompt is better than another?"
+   ],
+   "company": "Kestrel Benefits, which advises employees about their pension",
+   "limits": [
+    "no personal financial advice allowed",
+    "answers must be traceable to a document",
+    "two weeks to decide on the new model"
+   ]
+  },
+  {
+   "area": "Security",
+   "title": "Opening an API to partners",
+   "case": "A bank will expose account data to two hundred partner companies. The current API was built for its own app and trusts everything inside the network.",
+   "probes": [
+    "authentication and authorisation",
+    "rate limits",
+    "consent",
+    "audit"
+   ],
+   "twist": "One partner leaks its credentials on a public repository.",
+   "concepts": [
+    "How would you explain OAuth to a business person?",
+    "What does zero trust mean in practice?"
+   ],
+   "company": "Northgate Bank, a digital bank",
+   "limits": [
+    "the regulator sets the deadline in eight months",
+    "partners have very different skill levels",
+    "customers must be able to remove access at any time"
+   ]
+  },
+  {
+   "area": "Security",
+   "title": "Ransomware on Monday",
+   "case": "On Monday morning files on the shared drive are encrypted and there is a ransom note. The company has no security team, and orders must ship this week.",
+   "probes": [
+    "containment",
+    "what to restore first",
+    "evidence",
+    "who must be told"
+   ],
+   "twist": "The attacker is still inside and deletes one of the backups while you are working.",
+   "concepts": [
+    "What is the difference between authentication and authorisation?",
+    "How should a system store passwords?"
+   ],
+   "company": "Hollowmere Print, a printing company",
+   "limits": [
+    "customers have deadlines in three days",
+    "nobody knows how the attacker got in",
+    "personal data may have been copied"
+   ]
+  },
+  {
+   "area": "Security",
+   "title": "Secrets everywhere",
+   "case": "Database passwords and access keys live in configuration files, chat messages and laptops. A developer left last month, and nobody knows what they still have access to.",
+   "probes": [
+    "secret storage",
+    "rotation",
+    "least privilege",
+    "offboarding"
+   ],
+   "twist": "You rotate the main database password and a forgotten job stops billing for two days.",
+   "concepts": [
+    "What is the principle of least privilege?",
+    "How do you do threat modelling without slowing a team down?"
+   ],
+   "company": "Fablecraft, a startup that sells software to publishers",
+   "limits": [
+    "a big customer asks for a security review in two months",
+    "twelve developers",
+    "releases cannot stop"
+   ]
+  },
+  {
+   "area": "Testing and quality",
+   "title": "Release without confidence",
+   "case": "Every release needs a week of manual testing by three people, and bugs still reach customers. There are almost no automated tests.",
+   "probes": [
+    "what to automate first",
+    "test levels",
+    "test data",
+    "quality shared by the team"
+   ],
+   "twist": "The developers say that writing tests will delay the next release by a month.",
+   "concepts": [
+    "How do unit, integration and end to end tests differ?",
+    "What does test coverage tell you, and what does it not?"
+   ],
+   "company": "Gullwing, a company that makes software for ferry operators",
+   "limits": [
+    "releases every month",
+    "no extra testers",
+    "a mistake in fares costs real money"
+   ]
+  },
+  {
+   "area": "Testing and quality",
+   "title": "Flaky end to end tests",
+   "case": "Six hundred browser tests take two hours, and about thirty fail randomly. Everyone just runs them again until they pass, and last week a real bug went through.",
+   "probes": [
+    "causes of flakiness",
+    "isolation of data",
+    "moving checks to lower levels",
+    "quarantine"
+   ],
+   "twist": "You delete half of the tests, and a serious bug reaches production the same week.",
+   "concepts": [
+    "What would you mock in a test, and what would you never mock?",
+    "When is test driven development a good fit?"
+   ],
+   "company": "Cobblestone, a property rental platform",
+   "limits": [
+    "teams release every day",
+    "tests share one test database",
+    "one quality engineer"
+   ]
+  },
+  {
+   "area": "Testing and quality",
+   "title": "Bugs found by customers",
+   "case": "Most bugs are reported by customers, and each customer has a different configuration. The team fixes the same kind of problem again and again.",
+   "probes": [
+    "configuration testing",
+    "contract tests",
+    "learning from defects",
+    "production monitoring"
+   ],
+   "twist": "The biggest customer wants to approve every release, which takes them three weeks.",
+   "concepts": [
+    "How would you test a change in a system you cannot run on your machine?",
+    "What makes a good code review?"
+   ],
+   "company": "Ironleaf, a company with a warehouse management product",
+   "limits": [
+    "forty customers with their own settings",
+    "the test environment does not look like production",
+    "a team of nine"
+   ]
+  },
+  {
+   "area": "Engineering leadership",
+   "title": "A team that lost trust",
+   "case": "You take over a team of seven that missed three deadlines in a row. Sales promises dates to customers without asking, and two senior people are looking for other jobs.",
+   "probes": [
+    "listening first",
+    "scope and estimates",
+    "working with sales",
+    "keeping people"
+   ],
+   "twist": "One of the two seniors resigns in your second week and takes the knowledge of the billing code.",
+   "concepts": [
+    "How do you give difficult feedback?",
+    "How do you estimate work that nobody has done before?"
+   ],
+   "company": "Silverpine, a company with a scheduling product for dentists",
+   "limits": [
+    "an important customer expects a feature in eight weeks",
+    "no new hires",
+    "the director wants a weekly status"
+   ]
+  },
+  {
+   "area": "Engineering leadership",
+   "title": "Growing from eight to twenty five",
+   "case": "Investment arrived and the engineering team must grow from eight to twenty five in one year. Today everyone does everything and decisions happen in one chat.",
+   "probes": [
+    "team structure",
+    "onboarding",
+    "how decisions are made",
+    "hiring quality"
+   ],
+   "twist": "After six months the new people are productive, but the original team feels pushed aside.",
+   "concepts": [
+    "What does a senior engineer do that a junior does not?",
+    "How do you handle two good engineers who strongly disagree?"
+   ],
+   "company": "Brackenbury, a company that sells software to farm cooperatives",
+   "limits": [
+    "delivery cannot slow down",
+    "one founder still reviews every change",
+    "hiring in three countries"
+   ]
+  },
+  {
+   "area": "Engineering leadership",
+   "title": "Saying no to the roadmap",
+   "case": "The company wants to add AI coaching this quarter, while the team spends half its time fixing outages. The chief executive has already announced a launch date.",
+   "probes": [
+    "making the risk visible",
+    "options to offer",
+    "reducing scope",
+    "protecting reliability"
+   ],
+   "twist": "A week before launch you learn that the feature cannot be released safely.",
+   "concepts": [
+    "How do you decide what your team should stop doing?",
+    "How do you delegate without losing control of quality?"
+   ],
+   "company": "Cinderpath, a company with a fitness coaching platform",
+   "limits": [
+    "the date is public",
+    "six engineers",
+    "the outages are losing customers"
+   ]
+  }
+ ],
+ "quick_problems": [
+  {
+   "area": "System design",
+   "question": "Two users click to buy the last item in stock at the same moment. How do you make sure only one gets it?"
+  },
+  {
+   "area": "System design",
+   "question": "A customer clicks pay twice because the page is slow. How do you avoid charging them twice?"
+  },
+  {
+   "area": "System design",
+   "question": "Users upload very large video files and often lose their connection. How would you design the upload?"
+  },
+  {
+   "area": "System design",
+   "question": "How would you limit each user of a public service to a hundred requests per minute?"
+  },
+  {
+   "area": "Software architecture",
+   "question": "Two teams keep changing the same database table and breaking each other. What would you do?"
+  },
+  {
+   "area": "Software architecture",
+   "question": "A service you depend on changes its response without telling you, and your system breaks. How do you prevent the next time?"
+  },
+  {
+   "area": "Software architecture",
+   "question": "A developer wants to add a new technology to the project because it is modern. How do you decide?"
+  },
+  {
+   "area": "Software architecture",
+   "question": "Every small change requires releasing four services together. What does that tell you, and what do you do?"
+  },
+  {
+   "area": "Solutions architecture",
+   "question": "A client asks for a system that never goes down. How do you handle that request?"
+  },
+  {
+   "area": "Solutions architecture",
+   "question": "You have two weeks to estimate a project with very unclear requirements. What do you do?"
+  },
+  {
+   "area": "Solutions architecture",
+   "question": "Would you build or buy a system for customer support? How would you decide?"
+  },
+  {
+   "area": "Solutions architecture",
+   "question": "A client wants to connect two systems that have no interface at all. What are your options?"
+  },
+  {
+   "area": "Scalability and performance",
+   "question": "A page that lists orders is fast for new customers and very slow for old ones. How would you investigate?"
+  },
+  {
+   "area": "Scalability and performance",
+   "question": "Your cache expires and the database falls over. What happened, and how do you fix it?"
+  },
+  {
+   "area": "Scalability and performance",
+   "question": "A queue has a million messages waiting and it is still growing. What are your first steps?"
+  },
+  {
+   "area": "Scalability and performance",
+   "question": "Traffic will be ten times higher for one day next month. How do you prepare?"
+  },
+  {
+   "area": "Backend development",
+   "question": "A backend service uses more and more memory during the day. How would you investigate?"
+  },
+  {
+   "area": "Backend development",
+   "question": "How would you explain asynchronous code to a junior developer, and when does it not help?"
+  },
+  {
+   "area": "Backend development",
+   "question": "An external service your code calls becomes very slow. How do you stop it from taking your service down?"
+  },
+  {
+   "area": "Backend development",
+   "question": "A client sends the same request three times because of a timeout. How should your service behave?"
+  },
+  {
+   "area": "Frontend development",
+   "question": "Users say a form loses everything they typed when something fails. How would you fix it?"
+  },
+  {
+   "area": "Frontend development",
+   "question": "A page works on your laptop and is broken for some users. How do you find out why?"
+  },
+  {
+   "area": "Frontend development",
+   "question": "A search box sends a request on every key press and shows old results. What is wrong?"
+  },
+  {
+   "area": "Frontend development",
+   "question": "How would you make a custom drop-down usable for someone who cannot use a mouse?"
+  },
+  {
+   "area": "Mobile development",
+   "question": "Your app is slow to open. How would you find out what takes the time?"
+  },
+  {
+   "area": "Mobile development",
+   "question": "A list with thousands of photos stutters while scrolling. What do you do?"
+  },
+  {
+   "area": "Mobile development",
+   "question": "A user loses connection in the middle of a payment on their phone. What should happen?"
+  },
+  {
+   "area": "Mobile development",
+   "question": "How would you release a new screen to only a small part of your mobile users?"
+  },
+  {
+   "area": "Programming fundamentals",
+   "question": "How would you find duplicate entries in a list of ten million email addresses?"
+  },
+  {
+   "area": "Programming fundamentals",
+   "question": "A function works alone and fails when many users call it at once. What could be wrong?"
+  },
+  {
+   "area": "Programming fundamentals",
+   "question": "A recursive function crashes on large inputs. Why, and what can you do?"
+  },
+  {
+   "area": "Programming fundamentals",
+   "question": "You add two decimal prices and the total is off by one cent. What happened?"
+  },
+  {
+   "area": "Cloud computing",
+   "question": "When would you choose serverless functions, containers or plain virtual machines?"
+  },
+  {
+   "area": "Cloud computing",
+   "question": "Someone left a storage bucket open to the internet. What do you do now, and what do you change for the future?"
+  },
+  {
+   "area": "Cloud computing",
+   "question": "How would you keep a system running if one cloud region goes down?"
+  },
+  {
+   "area": "Cloud computing",
+   "question": "Your cloud bill doubled in one week. Where do you look first?"
+  },
+  {
+   "area": "DevOps and reliability",
+   "question": "A new version is live and errors go up by five percent. Walk me through your next fifteen minutes."
+  },
+  {
+   "area": "DevOps and reliability",
+   "question": "How would you release a risky feature to only a few customers first?"
+  },
+  {
+   "area": "DevOps and reliability",
+   "question": "A service gets slower every day until somebody restarts it. How would you find the cause?"
+  },
+  {
+   "area": "DevOps and reliability",
+   "question": "The build passes on a developer's machine and fails in the pipeline. How do you approach it?"
+  },
+  {
+   "area": "Infrastructure and networks",
+   "question": "One application is slow only for people in one office. How do you find where the problem is?"
+  },
+  {
+   "area": "Infrastructure and networks",
+   "question": "A server cannot reach another one that answered yesterday. What do you check, in order?"
+  },
+  {
+   "area": "Infrastructure and networks",
+   "question": "Disk space fills up on a server every few weeks. What do you do, now and later?"
+  },
+  {
+   "area": "Infrastructure and networks",
+   "question": "You must change a firewall rule on a remote server without locking yourself out. How?"
+  },
+  {
+   "area": "IT operations and support",
+   "question": "The mail stops working for the whole company on Monday morning. What are your first steps?"
+  },
+  {
+   "area": "IT operations and support",
+   "question": "A user says their computer is slow. How do you find out what that really means?"
+  },
+  {
+   "area": "IT operations and support",
+   "question": "An employee leaves the company today. What must happen before the evening?"
+  },
+  {
+   "area": "IT operations and support",
+   "question": "Someone calls, says they are a manager, and asks you to reset their password urgently. What do you do?"
+  },
+  {
+   "area": "Databases",
+   "question": "A query that took milliseconds yesterday takes a minute today. How do you investigate?"
+  },
+  {
+   "area": "Databases",
+   "question": "Someone ran an update without a where clause in production. What do you do?"
+  },
+  {
+   "area": "Databases",
+   "question": "The application runs out of database connections at peak time. What could cause it?"
+  },
+  {
+   "area": "Databases",
+   "question": "You need to add a required column to a table with a hundred million rows. How do you do it safely?"
+  },
+  {
+   "area": "Data engineering",
+   "question": "A pipeline succeeded, but half of the rows are missing. How would you find out where they went?"
+  },
+  {
+   "area": "Data engineering",
+   "question": "A source system changes a date format without warning. How do you protect the pipeline?"
+  },
+  {
+   "area": "Data engineering",
+   "question": "A job fails halfway through loading data. How do you make it safe to run again?"
+  },
+  {
+   "area": "Data engineering",
+   "question": "Someone asks you to delete one person's data from all your pipelines and tables. How do you do it?"
+  },
+  {
+   "area": "Data architecture",
+   "question": "A report shows different numbers from the screen of the application. How would you investigate?"
+  },
+  {
+   "area": "Data architecture",
+   "question": "Two departments define an active customer in different ways. How do you solve it?"
+  },
+  {
+   "area": "Data architecture",
+   "question": "You need to rename a column used by five applications. How do you do it without stopping them?"
+  },
+  {
+   "area": "Data architecture",
+   "question": "Three teams want copies of the same customer data. What would you propose?"
+  },
+  {
+   "area": "AI engineering",
+   "question": "Your AI assistant gives a confident wrong answer to a customer. How do you find out why and reduce it?"
+  },
+  {
+   "area": "AI engineering",
+   "question": "A new model version comes out next week. How do you decide whether to switch?"
+  },
+  {
+   "area": "AI engineering",
+   "question": "Your search returns the right document, but the assistant still answers wrongly. What do you check?"
+  },
+  {
+   "area": "AI engineering",
+   "question": "An agent with access to your tools starts repeating the same call in a loop. How do you stop it now and later?"
+  },
+  {
+   "area": "AI engineering",
+   "question": "Your team wants to send customer messages to a model provider. What do you ask before saying yes?"
+  },
+  {
+   "area": "Security",
+   "question": "A password was found in the source code repository. What are your steps?"
+  },
+  {
+   "area": "Security",
+   "question": "How do two internal services prove to each other who they are?"
+  },
+  {
+   "area": "Security",
+   "question": "A user can see another user's invoice by changing a number in the address. What is wrong, and how do you fix it everywhere?"
+  },
+  {
+   "area": "Security",
+   "question": "A library you use has a critical vulnerability announced today. What do you do?"
+  },
+  {
+   "area": "Testing and quality",
+   "question": "A bug happens in production but you cannot reproduce it. What do you do?"
+  },
+  {
+   "area": "Testing and quality",
+   "question": "You have one day to test a risky release. Where do you spend it?"
+  },
+  {
+   "area": "Testing and quality",
+   "question": "A test fails once in every twenty runs. How do you find the reason?"
+  },
+  {
+   "area": "Testing and quality",
+   "question": "A team wants to stop writing tests to meet a deadline. What do you say?"
+  },
+  {
+   "area": "Engineering leadership",
+   "question": "A good engineer has become quiet and is delivering less. What do you do?"
+  },
+  {
+   "area": "Engineering leadership",
+   "question": "Two teams both say that a production problem belongs to the other. How do you handle it?"
+  },
+  {
+   "area": "Engineering leadership",
+   "question": "Your manager asks for a date you know is impossible. How do you answer?"
+  },
+  {
+   "area": "Engineering leadership",
+   "question": "One person is the only one who understands a critical system. What do you change?"
+  }
+ ]
+}

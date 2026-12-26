@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# user data: never publish
+config.json
+.work/
+.speech/
+/index.html
+/interviews/
+english-tech-interview-*.html
+*.pcm
+*.wav
+*.transcript.json
+
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
