@@ -11,6 +11,7 @@ config.json
 /index.html
 /interviews/
 english-tech-interview-*.html
+!/demo/interviews/english-tech-interview-*.html
 *.pcm
 *.wav
 *.transcript.json

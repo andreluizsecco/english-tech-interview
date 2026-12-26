@@ -7,6 +7,8 @@
 Uma skill para agentes de código com IA: uma simulação de entrevista de emprego falada, em inglês, sobre os assuntos técnicos que você escolher.
 No final, você recebe um relatório em inglês ou português com o nível CEFR estimado, seus erros com as correções, uma nota técnica e, se quiser, a clareza da sua fala.
 
+**[Veja uma demo clicando aqui](https://andreluizsecco.github.io/english-tech-interview/demo/?lang=pt)**: um painel e três relatórios de entrevista de uma pessoa fictícia, para explorar antes de instalar qualquer coisa.
+
 | Dashboard | Relatório de cada entrevista | Compartilhe seu progresso |
 |---|---|---|
 | ![Dashboard](docs/dashboard.png) | ![Relatório de cada entrevista](docs/report.png) | ![Compartilhe seu progresso](docs/share.png) |

@@ -1,6 +1,9 @@
 """Writes a fake interview history of an invented person, for screenshots and tests.
 
-usage: python dev/make_demo.py <folder> [--count 24] [--name Ana]
+usage: python dev/make_demo.py <folder> [--count 24] [--name Ana] [--pick rag,flash_sale,slow_page]
+
+--pick keeps one interview of each scenario, in that order, from the oldest to the newest.
+The demo folder of the repository: python dev/make_demo.py demo --pick rag,flash_sale,slow_page
 
 Offline. Does not read or write the user's config. Only replaces reports that it made itself.
 """
@@ -723,7 +726,14 @@ def main():
     p.add_argument("folder")
     p.add_argument("--count", type=int, default=24)
     p.add_argument("--name", default="Ana")
+    p.add_argument("--pick", default="", help="scenarios to keep, separated by commas: " + ", ".join(f.__name__ for f in TEXTS))
     a = p.parse_args()
+    names = [f.__name__ for f in TEXTS]
+    pick = [x.strip() for x in a.pick.split(",") if x.strip()]
+    if set(pick) - set(names) or len(set(pick)) != len(pick):
+        sys.exit("--pick takes these names, once each: " + ", ".join(names))
+    if pick and a.count < len(TEXTS):
+        sys.exit(f"--pick needs --count {len(TEXTS)} or more.")
     if not 1 <= a.count <= 60:
         sys.exit("--count must be from 1 to 60.")
     out = Path(a.folder).expanduser().resolve()
@@ -750,6 +760,10 @@ def main():
     bank = json.loads((ROOT / "assets" / "scenarios.json").read_text(encoding="utf-8"))
     base = [f() for f in TEXTS]
     order = rng.sample(range(len(base)), len(base))
+    keep = set()
+    for k, x in enumerate(pick):  # the first from the beginning of the history, the last from the end
+        times = [n for n in range(a.count) if names[order[n % len(order)]] == x]
+        keep.add(times[round(k * (len(times) - 1) / max(len(pick) - 1, 1))])
     history, pages_data = [], []
     for n, days_ago in enumerate(schedule(a.count, rng)):
         d, text = build(n, a.count, days_ago, order, a.name, now, rng, base)
@@ -757,6 +771,10 @@ def main():
         d["interviewer"] = {k: person[k] for k in ("name", "role", "gender", "accent")}
         t = n / max(a.count - 1, 1)
         measured = measure(d, text, t, rng) if n % 3 != 1 else None
+        if pick and n not in keep:
+            continue
+        if pick and not measured:
+            measured = measure(d, text, t, random.Random(n))
         turns = d["transcript"]
         problems = check(d, turns, measured)
         if problems:

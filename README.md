@@ -7,6 +7,8 @@
 A skill for AI coding agents: a spoken mock job interview in English about the tech subjects you choose.
 At the end you get a report in English or Portuguese with your estimated CEFR level, your mistakes with corrections, a technical score and, if you want, how clear your speech was.
 
+**[See a live demo here](https://andreluizsecco.github.io/english-tech-interview/demo/?lang=en)**: a dashboard and three interview reports of an invented person, to explore before you install anything.
+
 | Dashboard | Report for each interview | Share your progress |
 |---|---|---|
 | ![Dashboard](docs/dashboard.png) | ![Report for each interview](docs/report.png) | ![Share your progress](docs/share.png) |
