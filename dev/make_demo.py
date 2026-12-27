@@ -1,9 +1,12 @@
 """Writes a fake interview history of an invented person, for screenshots and tests.
 
 usage: python dev/make_demo.py <folder> [--count 24] [--name Ana] [--pick rag,flash_sale,slow_page]
+       python dev/make_demo.py <folder> --month 2026-12 [--name Ana]
 
 --pick keeps one interview of each scenario, in that order, from the oldest to the newest.
-The demo folder of the repository: python dev/make_demo.py demo --pick rag,flash_sale,slow_page
+--month writes twenty different interviews in that month, with English and technical level going up
+(texts and plan in dev/month_texts.py).
+The demo folder of the repository: python dev/make_demo.py demo --month 2026-12
 
 Offline. Does not read or write the user's config. Only replaces reports that it made itself.
 """
@@ -606,6 +609,20 @@ def schedule(count, rng):
     return sorted(days + free, reverse=True)
 
 
+def talk(said, start, step, name):
+    """The transcript, with a time for each turn."""
+    turns, at = [], start
+    for k, pair in enumerate(said, 1):
+        for role, line in zip("IC", pair):
+            line = line.replace("{name}", name or "Ana")
+            first = at
+            at = at + timedelta(seconds=round(step * (.4 if role == "I" else 1.4)))
+            stamp = lambda d: d.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+            turns.append({"id": f"{role}{k}", "text": line, "from": stamp(first), "at": stamp(at),
+                          "lines": 1 + len(line) // 140, "voice": True})
+    return turns
+
+
 def build(n, count, days_ago, order, name, now, rng, base):
     text = base[order[n % len(order)]]
     t = n / max(count - 1, 1)
@@ -623,16 +640,7 @@ def build(n, count, days_ago, order, name, now, rng, base):
         if i not in chosen:
             k = int(c["turn"][1:]) - 1
             said[k][1] = said[k][1].replace(c["said"], c["correct"])
-    step = rng.uniform(55, 85)
-    turns, at = [], start
-    for k, pair in enumerate(said, 1):
-        for role, line in zip("IC", pair):
-            line = line.replace("{name}", name or "Ana")
-            first = at
-            at = at + timedelta(seconds=round(step * (.4 if role == "I" else 1.4)))
-            stamp = lambda d: d.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-            turns.append({"id": f"{role}{k}", "text": line, "from": stamp(first), "at": stamp(at),
-                          "lines": 1 + len(line) // 140, "voice": True})
+    turns = talk(said, start, rng.uniform(55, 85), name)
 
     levels = {k: shift(t, rng, b) for k, b in (("range", .1), ("accuracy", -.25), ("fluency", .3), ("interaction", .3), ("coherence", 0))}
     main = sorted(("B1", "B1+", "B2"), key=lambda x: abs(ORDER.index(x) - sum(ORDER.index(v) for v in levels.values()) / 5))[0]
@@ -682,6 +690,87 @@ def build(n, count, days_ago, order, name, now, rng, base):
     return d, text
 
 
+# Details of the older texts that would contradict the person of the month, or quotes that the plan corrects.
+SAME_PERSON = {
+    "deadlocks": [('"so I would"', '"So I would"')],
+    "rag": [("since ten years", "since eight years"), ("for ten years", "for eight years"), ("Ten years", "Eight years"), ("Dez anos", "Oito anos"), ("ten years", "eight years")],
+    "slow_page": [("company of logistics", "company of payments"), ('\\"less than one second\\"', '\\"under a second\\"'), ("logistics", "payments"), ("logística", "pagamentos"),
+                  ("drivers", "stores"), ("list very big of deliveries", "list very big of payments"), ("big list of deliveries", "big list of payments"),
+                  ("delivery list", "payment list"), ("Lista de entregas", "Lista de pagamentos"), ("lista de entregas", "lista de pagamentos")],
+}
+
+
+def build_month(n, plan, month, name, rng, texts):
+    """One interview of the plan in month_texts.py: levels and scores are written there, not drawn."""
+    import month_texts as mt
+    day, clock, what, keep, levels, target = plan[n]
+    known = what if isinstance(what, str) else what.__name__
+    text = texts[what]() if isinstance(what, str) else what()
+    if known in SAME_PERSON:
+        raw = json.dumps(text, ensure_ascii=False)
+        for a, b in SAME_PERSON[known]:
+            raw = raw.replace(a, b)
+        text = json.loads(raw)
+    t = n / (len(plan) - 1)
+    start = datetime.strptime(f"{month}-{day:02d} {clock}", "%Y-%m-%d %H:%M").replace(second=rng.randrange(60)).astimezone()
+    every = text["corrections"]
+    chosen = sorted(rng.sample(range(len(every)), keep)) if keep else range(len(every))
+    corrections = [every[i] for i in chosen]
+    said = [[i, c] for i, c in text["turns"]]
+    for i, c in enumerate(every):
+        if i not in chosen:
+            k = int(c["turn"][1:]) - 1
+            said[k][1] = said[k][1].replace(c["said"], c["correct"])
+    turns = talk(said, start, rng.uniform(60, 85), name)
+
+    levels = dict(zip(("range", "accuracy", "fluency", "interaction", "coherence"), levels.split()))
+    ladder = ["A2+", "B1", "B1+", "B2", "B2+", "C1"]
+    middle = ladder[round(sum(ladder.index(v) for v in levels.values()) / 5)]
+    ex, low = corrections[0]["said"], ladder.index(levels["accuracy"])
+    accuracy = (T(f'Basic structures still slip, for example "{ex}".', f'Estruturas básicas ainda escapam, por exemplo "{ex}".') if low < 2 else
+                T(f'Good control in short sentences; longer ones still slip, as in "{ex}".', f'Bom controle em frases curtas; as mais longas ainda escapam, como em "{ex}".') if low == 2 else
+                T(f'Good control; what remains are details such as "{ex}".', f'Bom controle; o que resta são detalhes como "{ex}".'))
+    aspects = {
+        "range": T(f'Enough words for the topic, as in "{text["range_quote"]}".', f'Vocabulário suficiente para o tema, como em "{text["range_quote"]}".') if ladder.index(levels["range"]) < 3 else
+                 T(f'You find precise ways to say it, as in "{text["range_quote"]}".', f'Você encontra formas precisas de dizer, como em "{text["range_quote"]}".'),
+        "accuracy": accuracy,
+        "fluency": T(f'You keep talking and start answers well: "{text["flow_quote"]}".', f'Você mantém a fala e começa bem as respostas: "{text["flow_quote"]}".'),
+        "interaction": T(f'You react to the interviewer naturally: "{text["talk_quote"]}".', f'Você reage ao entrevistador com naturalidade: "{text["talk_quote"]}".'),
+        "coherence": T(f'Ideas follow an order, with links such as "{text["link_quote"]}".', f'As ideias seguem uma ordem, com conectores como "{text["link_quote"]}".'),
+    }
+    drills = {**PRACTICE, **mt.MORE_PRACTICE}
+    patterns = [p for p, _ in Counter(c["pattern"] for c in corrections).most_common() if p in drills][:3]
+    why = mt.RATIONALE_B2_PLUS if middle in ("B2+", "C1") else RATIONALE.get(middle, RATIONALE["B1"])
+
+    scores = [q["score"] for q in text["questions"] if q["score"] is not None]
+    delta = round(target - sum(scores) / len(scores)) if isinstance(what, str) else 0
+    questions = [dict(q, score=None if q["score"] is None else max(0, min(10, q["score"] + delta))) for q in text["questions"]]
+    dims = {k: round(max(0, min(10, target + rng.uniform(-.9, .9)))) for k in
+            ("requirements", "design", "tradeoffs", "depth", "scale_reliability", "operations", "structure")}
+    d = {
+        "id": "eti-" + start.strftime("%Y%m%d-%H%M%S"), "started_at": start.isoformat(timespec="seconds"),
+        "scenario": text["scenario"], "drawn": [], "title": text["title"], "summary": text["summary"], "areas": text["areas"],
+        "mode": "random" if known in ("flash_sale", "deadlocks", "long_form", "ledger") else "directed",
+        "focus": {"topics": text["areas"], "technologies": text["tech"]},
+        "english": {
+            "aspects": {k: {"level": levels[k], "comment": aspects[k]} for k in levels},
+            "level_rationale": why[0], "next_level": why[1], "strengths": text["strengths"], "corrections": corrections,
+            "vocabulary": text["vocabulary"], "practice": [{"title": drills[p][0], "how": drills[p][1]} for p in patterns],
+        },
+        "technical": {
+            "summary": text.get("tech_summary") or T("Right direction and practical choices; add numbers and say what each choice costs.",
+                                                     "Boa direção e escolhas práticas; acrescente números e diga o que cada escolha custa."),
+            "dimensions": dims, "questions": questions,
+            "strengths": text.get("tech_strengths") or [
+                T("You start from a diagnosis or a measurement before proposing changes.", "Você parte de um diagnóstico ou de uma medição antes de propor mudanças."),
+                T("Your examples come from situations you can explain in detail.", "Seus exemplos vêm de situações que você consegue detalhar.")],
+            "study": text["study"],
+        },
+        "transcript": turns, "transcript_recorded": True, "demo": True,
+    }
+    return d, text, t
+
+
 def measure(d, text, t, rng):
     """A believable pronunciation measurement, with words that are really in the transcript."""
     unclear, words = [], []
@@ -727,7 +816,10 @@ def main():
     p.add_argument("--count", type=int, default=24)
     p.add_argument("--name", default="Ana")
     p.add_argument("--pick", default="", help="scenarios to keep, separated by commas: " + ", ".join(f.__name__ for f in TEXTS))
+    p.add_argument("--month", default="", help="twenty interviews in one month, YYYY-MM, with the level going up")
     a = p.parse_args()
+    if a.month and (a.pick or not re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", a.month)):
+        sys.exit("--month takes YYYY-MM and does not go with --pick.")
     names = [f.__name__ for f in TEXTS]
     pick = [x.strip() for x in a.pick.split(",") if x.strip()]
     if set(pick) - set(names) or len(set(pick)) != len(pick):
@@ -765,12 +857,22 @@ def main():
         times = [n for n in range(a.count) if names[order[n % len(order)]] == x]
         keep.add(times[round(k * (len(times) - 1) / max(len(pick) - 1, 1))])
     history, pages_data = [], []
-    for n, days_ago in enumerate(schedule(a.count, rng)):
-        d, text = build(n, a.count, days_ago, order, a.name, now, rng, base)
+    if a.month:
+        import month_texts
+        SOUNDS.update(month_texts.MORE_SOUNDS)
+        plan = month_texts.PLAN
+        jobs = range(len(plan))
+    else:
+        jobs = schedule(a.count, rng)
+    for n, days_ago in enumerate(jobs):
+        if a.month:
+            d, text, t = build_month(n, plan, a.month, a.name, rng, {f.__name__: f for f in TEXTS})
+        else:
+            d, text = build(n, a.count, days_ago, order, a.name, now, rng, base)
+            t = n / max(a.count - 1, 1)
         person = rng.choice([x for x in bank["personas"] if not history or x["name"] != history[-1]["interviewer"]["name"]])
         d["interviewer"] = {k: person[k] for k in ("name", "role", "gender", "accent")}
-        t = n / max(a.count - 1, 1)
-        measured = measure(d, text, t, rng) if n % 3 != 1 else None
+        measured = measure(d, text, t, rng) if a.month or n % 3 != 1 else None
         if pick and n not in keep:
             continue
         if pick and not measured:
@@ -795,6 +897,12 @@ def main():
     try:
         rendered = [(name, pages.report(d, *extra)) for name, d in pages_data]
         rendered.append(("index.html", pages.index(history, *extra)))
+        if a.month:  # the calendar and the streak stay on the day of the last interview, whenever the demo is opened
+            clock, (y, m, day) = "const n = new Date(); return Date.UTC(", map(int, history[-1]["started_at"][:10].split("-"))
+            html = rendered[-1][1]
+            if html.count(clock) != 1:
+                sys.exit("assets/ui/app.js reads the date in another way now: update the fixed day of --month.")
+            rendered[-1] = ("index.html", html.replace(clock, f"const n = new Date({y}, {m - 1}, {day}); return Date.UTC("))
     except Exception as e:
         sys.exit(f"scripts/pages.py could not draw the pages yet ({type(e).__name__}: {e}).")
 
